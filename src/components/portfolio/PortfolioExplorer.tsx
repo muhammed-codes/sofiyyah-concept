@@ -67,7 +67,7 @@ export function PortfolioExplorer({ projects }: PortfolioExplorerProps) {
       <div
         role="group"
         aria-label="Filter portfolio by category"
-        className="flex flex-wrap items-center gap-2.5 border-y border-border-subtle py-5"
+        className="flex flex-wrap items-center gap-2 border-y border-border-subtle py-5"
       >
         {FILTER_OPTIONS.map((category) => {
           const isActive = activeCategory === category;
@@ -81,7 +81,7 @@ export function PortfolioExplorer({ projects }: PortfolioExplorerProps) {
               onClick={() => handleSelectCategory(category)}
               aria-pressed={isActive}
               className={cn(
-                "inline-flex min-h-10 items-center gap-2 rounded-xs border px-4 py-2 text-xs font-medium tracking-[0.06em] transition-colors duration-200",
+                "inline-flex min-h-10 items-center gap-1.5 rounded-xs border px-3 py-2 text-xs font-medium tracking-[0.04em] transition-colors duration-200",
                 isActive
                   ? "border-accent-strong bg-accent-strong text-surface-pure"
                   : "border-border-subtle bg-canvas text-ink-muted hover:border-ink hover:text-ink",
