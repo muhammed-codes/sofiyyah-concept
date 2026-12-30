@@ -40,6 +40,7 @@ export async function generateMetadata({
     title: project.title,
     description: project.shortDescription,
     path: `/portfolio/${project.slug}`,
+    image: project.coverImage,
   });
 }
 

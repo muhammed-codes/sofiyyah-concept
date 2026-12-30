@@ -7,6 +7,19 @@ const SOCIAL_LINKS: SocialLink[] = [
   { platform: "X", url: null },
 ];
 
+function resolveSiteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return process.env.NEXT_PUBLIC_SITE_URL;
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+  return "http://localhost:3000";
+}
+
 export const SITE_CONFIG = {
   name: "SOFIYYAH CONCEPT",
   founderSignature: "By_Sofiyyah",
@@ -15,7 +28,13 @@ export const SITE_CONFIG = {
     "We help businesses build distinctive brand identities, strengthen their visibility and communicate their value through purposeful creative solutions.",
   description:
     "SOFIYYAH CONCEPT is a strategic creative agency helping startups, growing businesses, personal brands, and non-profits strengthen their visibility and communicate their value through purposeful creative solutions.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  url: resolveSiteUrl(),
+  ogImage: {
+    url: "/images/brand/og-image.png",
+    width: 1200,
+    height: 630,
+    alt: "SOFIYYAH CONCEPT — Where Creativity Meets Strategy.",
+  },
   contact: {
     email: "sofiyyahfahola@gmail.com",
     whatsappDisplay: "+234 812 796 7363",
