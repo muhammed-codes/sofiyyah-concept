@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { SERVICES } from "@/data/services";
 import { SITE_CONFIG, getWhatsAppUrl } from "@/config/site";
 import { PORTFOLIO_PROJECTS } from "@/data/portfolio";
-import { WRITTEN_TESTIMONIALS } from "@/data/testimonials";
+import {
+  CLIENT_FEEDBACK_SCREENSHOTS,
+  WRITTEN_TESTIMONIALS,
+} from "@/data/testimonials";
 
 describe("SOFIYYAH CONCEPT business requirements & integrity guards", () => {
   it("lists the exact five approved services and never offers logo design", () => {
@@ -34,16 +37,19 @@ describe("SOFIYYAH CONCEPT business requirements & integrity guards", () => {
     );
   });
 
-  it("clearly marks unsupplied sample portfolio frameworks as samples", () => {
+  it("backs every published portfolio entry with a real cover image asset", () => {
+    expect(PORTFOLIO_PROJECTS.length).toBe(10);
     for (const project of PORTFOLIO_PROJECTS) {
-      if (!project.coverImage) {
-        expect(project.isSample).toBe(true);
-      }
+      expect(project.isSample).toBe(false);
+      expect(project.coverImage).toMatch(/^\/images\/portfolio\/.+\.jpg$/);
     }
   });
 
-  it("never fabricates client testimonials when none are supplied", () => {
-    expect(Array.isArray(WRITTEN_TESTIMONIALS)).toBe(true);
-    expect(WRITTEN_TESTIMONIALS).toHaveLength(0);
+  it("publishes genuine client testimonials backed by feedback screenshots", () => {
+    expect(WRITTEN_TESTIMONIALS.length).toBeGreaterThanOrEqual(4);
+    expect(CLIENT_FEEDBACK_SCREENSHOTS.length).toBeGreaterThanOrEqual(4);
+    for (const shot of CLIENT_FEEDBACK_SCREENSHOTS) {
+      expect(shot.imageSrc).toMatch(/^\/images\/testimonials\/.+\.jpg$/);
+    }
   });
 });

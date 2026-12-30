@@ -108,7 +108,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <Container>
             <PortfolioArtwork
               project={project}
-              aspectClassName="aspect-[16/9]"
+              aspectClassName="aspect-[4/5] max-h-[46rem] mx-auto max-w-4xl"
               priority
             />
             {project.isSample ? (

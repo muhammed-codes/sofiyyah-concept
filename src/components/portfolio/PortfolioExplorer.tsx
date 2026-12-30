@@ -138,7 +138,7 @@ export function PortfolioExplorer({ projects }: PortfolioExplorerProps) {
               >
                 <PortfolioCard
                   project={project}
-                  aspectClassName={isWide ? "aspect-[16/11]" : "aspect-[4/3]"}
+                  aspectClassName={isWide ? "aspect-[5/5]" : "aspect-[4/5]"}
                   priority={index === 0}
                 />
               </div>

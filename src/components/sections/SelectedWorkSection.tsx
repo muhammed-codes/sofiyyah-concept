@@ -7,7 +7,7 @@ import { LinkButton } from "@/components/ui/Button";
 
 export function SelectedWorkSection() {
   const featured = getFeaturedProjects();
-  const [leadProject, secondProject, thirdProject] = featured;
+  const [first, second, third, fourth] = featured;
 
   return (
     <section className="border-b border-border-subtle py-20 md:py-28">
@@ -16,8 +16,8 @@ export function SelectedWorkSection() {
           <SectionHeading
             index="03"
             eyebrow="Selected Work"
-            title="Editorial portfolio & case-study architecture."
-            description="Structured to present client projects with strategic depth—from creative challenge and direction through final deliverables."
+            title="Purposeful design crafted for visibility and impact."
+            description="A curated selection of commercial visuals, strategic campaigns, and editorial designs created by SOFIYYAH CONCEPT."
           />
           <LinkButton href="/portfolio" variant="secondary">
             <span>View All Projects</span>
@@ -25,32 +25,41 @@ export function SelectedWorkSection() {
           </LinkButton>
         </div>
 
-        {/* Staggered Asymmetric Editorial Layout */}
-        <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-          {leadProject ? (
+        {/* Staggered Asymmetric Editorial Gallery */}
+        <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-16 lg:grid-cols-12">
+          {first ? (
             <div className="lg:col-span-7">
               <PortfolioCard
-                project={leadProject}
-                aspectClassName="aspect-[16/11]"
+                project={first}
+                aspectClassName="aspect-[5/5]"
                 priority
               />
             </div>
           ) : null}
 
-          {secondProject ? (
+          {second ? (
             <div className="lg:col-span-5 lg:pt-14">
               <PortfolioCard
-                project={secondProject}
-                aspectClassName="aspect-[4/3]"
+                project={second}
+                aspectClassName="aspect-[4/5]"
               />
             </div>
           ) : null}
 
-          {thirdProject ? (
-            <div className="lg:col-span-8 lg:col-start-3 lg:pt-4">
+          {third ? (
+            <div className="lg:col-span-5">
               <PortfolioCard
-                project={thirdProject}
-                aspectClassName="aspect-[16/9]"
+                project={third}
+                aspectClassName="aspect-[4/5]"
+              />
+            </div>
+          ) : null}
+
+          {fourth ? (
+            <div className="lg:col-span-7 lg:pt-10">
+              <PortfolioCard
+                project={fourth}
+                aspectClassName="aspect-[5/5]"
               />
             </div>
           ) : null}

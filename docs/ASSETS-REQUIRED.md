@@ -13,17 +13,9 @@ This document tracks all genuine brand assets, business information, and legal c
 | Open Graph social sharing image (1200×630) | `public/images/brand/og-image.jpg` | Recommended for link previews on WhatsApp, LinkedIn, X, and Instagram. |
 | Founder Portrait (high-resolution, portrait orientation 4:5) | `public/images/founder/sofiyyah-portrait.jpg` | Used on `/about` page. Currently shows a labelled editorial portrait frame. |
 
-## 2. Portfolio Projects & Case Studies
+## 2. Portfolio Projects & Case Studies — ✅ POPULATED (10 Genuine Projects)
 
-Add genuine completed projects to `src/data/portfolio.ts` and place imagery in `public/images/portfolio/<project-slug>/`.
-
-For each project, provide:
-- Project title & category (one of the 5 defined categories)
-- Approved client / brand name (or anonymized industry descriptor)
-- High-resolution cover image + gallery images
-- Creative scope, challenge, creative approach, deliverables
-- Verifiable results (optional — omit if unverified)
-- Set `isSample: false` once genuine work replaces the sample showcase frameworks.
+Ten genuine SOFIYYAH CONCEPT design works have been integrated into `src/data/portfolio.ts` and `public/images/portfolio/`. Additional projects can be added anytime following the same structure.
 
 ## 3. About Page Copy
 
@@ -32,11 +24,10 @@ Update `src/data/about.ts` with:
 - **Brand Journey:** Real milestones and founding story of SOFIYYAH CONCEPT.
 - **Location / Base:** City/country if the agency wishes to display a studio base for local SEO.
 
-## 4. Testimonials & Social Proof
+## 4. Testimonials & Social Proof — ✅ POPULATED (4 Written Reviews + 4 Screenshots)
 
-Update `src/data/testimonials.ts` with genuine, permissioned items:
-- Written client testimonials (quote, client name, role/company)
-- Client feedback screenshots (`public/images/testimonials/`)
+Four genuine written testimonials and four unedited feedback screenshots have been integrated into `src/data/testimonials.ts` and `public/images/testimonials/`.
+Still optional to add when available:
 - Client logos with written permission (`public/images/clients/`)
 - Verifiable project results / metrics
 

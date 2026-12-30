@@ -128,22 +128,25 @@ export function TestimonialsSection({
 
         {!compact && CLIENT_FEEDBACK_SCREENSHOTS.length > 0 ? (
           <div className="mt-16 border-t border-border-subtle pt-12">
-            <h3 className="eyebrow text-accent-strong">Client Feedback</h3>
-            <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2">
+            <h3 className="eyebrow text-accent-strong">
+              Unedited Client Feedback &amp; Recognition
+            </h3>
+            <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
               {CLIENT_FEEDBACK_SCREENSHOTS.map((shot) => (
                 <figure
                   key={shot.id}
-                  className="border border-border-subtle bg-surface p-4"
+                  className="flex flex-col border border-border-subtle bg-surface/65 p-5"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-canvas">
+                  <div className="relative aspect-[4/4] w-full overflow-hidden border border-border-subtle bg-ink">
                     <Image
                       src={shot.imageSrc}
                       alt={shot.alt}
                       fill
-                      className="object-contain"
+                      sizes="(max-width: 768px) 100vw, 48vw"
+                      className="object-contain p-2"
                     />
                   </div>
-                  <figcaption className="mt-3 text-xs text-ink-muted">
+                  <figcaption className="mt-4 text-xs leading-relaxed text-ink-muted">
                     {shot.caption}
                   </figcaption>
                 </figure>
