@@ -10,9 +10,9 @@ import {
 } from "@/lib/validation/forms";
 import { getWhatsAppUrl, SITE_CONFIG } from "@/config/site";
 import { Button } from "@/components/ui/Button";
+import { EditorialSelect } from "@/components/ui/EditorialSelect";
 import {
   FieldWrapper,
-  SelectInput,
   TextareaInput,
   TextInput,
 } from "@/components/ui/FormField";
@@ -240,19 +240,18 @@ export function ConsultationForm() {
           required
           error={fieldErrors.serviceFocus}
         >
-          <SelectInput
+          <EditorialSelect
             id="consult-service"
             name="serviceFocus"
             value={values.serviceFocus}
-            onChange={(e) => updateField("serviceFocus", e.target.value)}
+            onChange={(next) => updateField("serviceFocus", next)}
+            options={ENQUIRY_SERVICE_OPTIONS}
+            placeholder="Select a primary focus"
             hasError={Boolean(fieldErrors.serviceFocus)}
-          >
-            {ENQUIRY_SERVICE_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </SelectInput>
+            ariaDescribedBy={
+              fieldErrors.serviceFocus ? "consult-service-error" : undefined
+            }
+          />
         </FieldWrapper>
 
         <FieldWrapper
@@ -261,19 +260,18 @@ export function ConsultationForm() {
           required
           error={fieldErrors.preferredChannel}
         >
-          <SelectInput
+          <EditorialSelect
             id="consult-channel"
             name="preferredChannel"
             value={values.preferredChannel}
-            onChange={(e) => updateField("preferredChannel", e.target.value)}
+            onChange={(next) => updateField("preferredChannel", next)}
+            options={PREFERRED_CONTACT_CHANNELS}
+            placeholder="Select contact method"
             hasError={Boolean(fieldErrors.preferredChannel)}
-          >
-            {PREFERRED_CONTACT_CHANNELS.map((channel) => (
-              <option key={channel} value={channel}>
-                {channel}
-              </option>
-            ))}
-          </SelectInput>
+            ariaDescribedBy={
+              fieldErrors.preferredChannel ? "consult-channel-error" : undefined
+            }
+          />
         </FieldWrapper>
       </div>
 

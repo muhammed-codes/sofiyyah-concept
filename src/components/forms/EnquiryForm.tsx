@@ -10,9 +10,9 @@ import {
 } from "@/lib/validation/forms";
 import { getMailtoUrl, getWhatsAppUrl, SITE_CONFIG } from "@/config/site";
 import { Button } from "@/components/ui/Button";
+import { EditorialSelect } from "@/components/ui/EditorialSelect";
 import {
   FieldWrapper,
-  SelectInput,
   TextareaInput,
   TextInput,
 } from "@/components/ui/FormField";
@@ -227,23 +227,18 @@ export function EnquiryForm() {
           required
           error={fieldErrors.service}
         >
-          <SelectInput
+          <EditorialSelect
             id="enquiry-service"
             name="service"
             value={values.service}
-            onChange={(e) => updateField("service", e.target.value)}
+            onChange={(next) => updateField("service", next)}
+            options={ENQUIRY_SERVICE_OPTIONS}
+            placeholder="Select a service"
             hasError={Boolean(fieldErrors.service)}
-            aria-describedby={
+            ariaDescribedBy={
               fieldErrors.service ? "enquiry-service-error" : undefined
             }
-          >
-            <option value="">Select a service</option>
-            {ENQUIRY_SERVICE_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </SelectInput>
+          />
         </FieldWrapper>
       </div>
 
