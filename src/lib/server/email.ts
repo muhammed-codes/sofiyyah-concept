@@ -9,57 +9,24 @@ export interface EmailDispatchPayload {
 
 export interface EmailDispatchResult {
   ok: boolean;
-  mode: "resend" | "web3forms" | "formsubmit" | "error";
+  mode: "web3forms" | "formsubmit" | "error";
   errorMessage?: string;
 }
 
 /**
- * Sends transactional enquiry/consultation emails with zero-config fallback:
- * 1. Resend API (when RESEND_API_KEY is configured)
- * 2. Web3Forms API (when WEB3FORMS_ACCESS_KEY is configured)
- * 3. FormSubmit AJAX API (free, zero-domain-required delivery to sofiyyahfahola@gmail.com)
+ * Sends enquiry & consultation emails using completely free services
+ * with zero custom-domain requirement:
+ * 1. Web3Forms (optional, free — set WEB3FORMS_ACCESS_KEY if preferred)
+ * 2. FormSubmit AJAX (default, 100% free & unlimited — delivers directly to sofiyyahfahola@gmail.com)
  */
 export async function sendAgencyNotificationEmail(
   payload: EmailDispatchPayload,
 ): Promise<EmailDispatchResult> {
-  const resendKey = process.env.RESEND_API_KEY?.trim();
   const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
   const toEmail =
     process.env.ENQUIRY_TO_EMAIL?.trim() || SITE_CONFIG.contact.email;
-  const fromEmail =
-    process.env.ENQUIRY_FROM_EMAIL?.trim() ||
-    "SOFIYYAH CONCEPT <onboarding@resend.dev>";
 
-  // 1. Resend (recommended once custom domain is verified)
-  if (resendKey) {
-    try {
-      const response = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: fromEmail,
-          to: [toEmail],
-          reply_to: payload.replyTo,
-          subject: payload.subject,
-          text: payload.text,
-        }),
-      });
-
-      if (response.ok) {
-        return { ok: true, mode: "resend" };
-      }
-
-      const errorText = await response.text().catch(() => "Unknown error");
-      console.error("[SOFIYYAH CONCEPT — Resend Error]", response.status, errorText);
-    } catch (error) {
-      console.error("[SOFIYYAH CONCEPT — Resend Network Error]", error);
-    }
-  }
-
-  // 2. Web3Forms (free, zero custom domain required)
+  // 1. Optional Web3Forms (free)
   if (web3FormsKey) {
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -90,7 +57,7 @@ export async function sendAgencyNotificationEmail(
     }
   }
 
-  // 3. FormSubmit AJAX (free, works immediately with Gmail — first submission sends activation link to recipient)
+  // 2. Default: FormSubmit AJAX (100% free, no API key or domain needed)
   try {
     const response = await fetch(
       `https://formsubmit.co/ajax/${encodeURIComponent(toEmail)}`,

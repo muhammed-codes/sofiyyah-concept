@@ -43,7 +43,7 @@ export const PRIVACY_POLICY_SECTIONS: LegalSection[] = [
       "Our website relies on a minimal set of external services to operate reliably:",
     ],
     bullets: [
-      "Email Delivery: Form submissions are delivered to our inbox using a transactional email provider (such as Resend) when configured on the deployment.",
+      "Email Delivery: Form submissions are delivered to our inbox using a form-to-email transport service (FormSubmit or Web3Forms).",
       "WhatsApp: Clicking a WhatsApp link redirects you to WhatsApp (operated by Meta Platforms), which is governed by WhatsApp's own Privacy Policy.",
       "Web Fonts: Typography assets (Cormorant Garamond and Manrope) are optimised and served through Next.js font optimisation.",
       "Analytics: Privacy-friendly analytics (such as Plausible, which does not use advertising cookies) may be enabled once the final domain is launched. No invasive cross-site tracking cookies are installed by default.",

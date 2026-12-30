@@ -50,22 +50,23 @@ Open `http://localhost:3000`.
 
 ## 3. Environment Variables
 
-Copy `.env.example` to `.env.local` and configure:
+Copy `.env.example` to `.env.local` if you want to override defaults:
 
 ```env
-# Public canonical URL (set once domain is registered)
+# Public canonical URL (auto-detected on Vercel; set once custom domain is registered)
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
-# Resend API key for live enquiry & consultation email delivery (resend.com free tier)
-RESEND_API_KEY=
-ENQUIRY_FROM_EMAIL=SOFIYYAH CONCEPT <onboarding@resend.dev>
+# Target inbox for live enquiry & consultation emails (free via FormSubmit by default)
 ENQUIRY_TO_EMAIL=sofiyyahfahola@gmail.com
+
+# Optional: Free Web3Forms access key (web3forms.com) if preferred over FormSubmit
+WEB3FORMS_ACCESS_KEY=
 
 # Optional privacy-friendly analytics (when domain is live)
 NEXT_PUBLIC_PLAUSIBLE_DOMAIN=
 ```
 
-> **Note:** In local development without `RESEND_API_KEY`, form submissions are validated and logged server-side without throwing errors. In production without `RESEND_API_KEY`, the API returns a transparent fallback directing visitors to WhatsApp/email so no lead is ever silently dropped.
+> **Note:** Forms deliver directly to `sofiyyahfahola@gmail.com` for free via **FormSubmit** with zero API key or custom domain required. On the very first submission from the live URL, FormSubmit sends a one-time activation link to `sofiyyahfahola@gmail.com`—once clicked, all future submissions arrive directly in her inbox.
 
 ---
 
