@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs & misc
+*.log
+.DS_Store
+coverage/
