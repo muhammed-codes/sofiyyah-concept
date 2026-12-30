@@ -59,6 +59,10 @@ export function EnquiryForm() {
     value: EnquiryFormState[K],
   ) {
     setValues((prev) => ({ ...prev, [key]: value }));
+    if (status === "error") {
+      setStatus("idle");
+      setFeedbackMessage("");
+    }
     if (fieldErrors[key]) {
       setFieldErrors((prev) => {
         const next = { ...prev };

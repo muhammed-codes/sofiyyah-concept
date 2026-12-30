@@ -84,6 +84,16 @@ export async function POST(request: Request) {
     subject: `Consultation Request: ${data.serviceFocus} — ${data.name}`,
     replyTo: data.email,
     text: emailText,
+    fields: {
+      Name: data.name,
+      Email: data.email,
+      "WhatsApp / Phone": data.whatsappNumber || "Not provided",
+      "Business / Brand": data.businessName || "Not provided",
+      "Primary Service Focus": data.serviceFocus,
+      "Preferred Contact Method": data.preferredChannel,
+      "Preferred Days / Timeframe": data.preferredTimeframe,
+      "Consultation Goals": data.goals,
+    },
   });
 
   if (!dispatch.ok) {
@@ -92,7 +102,7 @@ export async function POST(request: Request) {
         ok: false,
         message: dispatch.errorMessage,
       },
-      { status: dispatch.mode === "unconfigured" ? 503 : 502 },
+      { status: 502 },
     );
   }
 
@@ -100,8 +110,6 @@ export async function POST(request: Request) {
     ok: true,
     mode: dispatch.mode,
     message:
-      dispatch.mode === "dev-logged"
-        ? "Consultation request validated and logged in local development mode. Configure RESEND_API_KEY to deliver live emails."
-        : "Your consultation request has been received. Please note this is a request rather than an instant confirmation—SOFIYYAH CONCEPT will review your details and follow up to confirm a suitable time.",
+      "Your consultation request has been received. Please note this is a request rather than an instant confirmation—SOFIYYAH CONCEPT will review your details and follow up to confirm a suitable time.",
   });
 }

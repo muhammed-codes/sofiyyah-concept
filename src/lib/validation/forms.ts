@@ -40,8 +40,8 @@ export const enquirySchema = z.object({
     .string()
     .trim()
     .min(
-      20,
-      "Please share a brief overview of your project (at least 20 characters).",
+      5,
+      "Please share a brief overview of your project (at least 5 characters).",
     )
     .max(3000, "Project description must be 3,000 characters or fewer."),
   budget: z
@@ -104,8 +104,8 @@ export const consultationSchema = z.object({
     .string()
     .trim()
     .min(
-      20,
-      "Please briefly describe what you would like to discuss (at least 20 characters).",
+      5,
+      "Please briefly describe what you would like to discuss (at least 5 characters).",
     )
     .max(2500, "Goals description must be 2,500 characters or fewer."),
   /** Hidden honeypot field — must stay empty for real visitors */

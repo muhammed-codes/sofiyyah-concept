@@ -86,6 +86,15 @@ export async function POST(request: Request) {
     subject: `New Enquiry: ${data.service} — ${data.name}`,
     replyTo: data.email,
     text: emailText,
+    fields: {
+      Name: data.name,
+      Email: data.email,
+      "Business / Brand": data.businessName || "Not provided",
+      "Service of Interest": data.service,
+      "Budget Note": data.budget || "Not provided",
+      "Project Description": data.projectDescription,
+      "Additional Information": data.additionalInfo || "None provided",
+    },
   });
 
   if (!dispatch.ok) {
@@ -94,7 +103,7 @@ export async function POST(request: Request) {
         ok: false,
         message: dispatch.errorMessage,
       },
-      { status: dispatch.mode === "unconfigured" ? 503 : 502 },
+      { status: 502 },
     );
   }
 
@@ -102,8 +111,6 @@ export async function POST(request: Request) {
     ok: true,
     mode: dispatch.mode,
     message:
-      dispatch.mode === "dev-logged"
-        ? "Enquiry validated and logged in local development mode. Configure RESEND_API_KEY in .env.local to deliver live emails."
-        : "Thank you for reaching out. Your enquiry has been sent to SOFIYYAH CONCEPT, and we will respond via email.",
+      "Thank you for reaching out. Your enquiry has been sent to SOFIYYAH CONCEPT, and we will respond via email.",
   });
 }

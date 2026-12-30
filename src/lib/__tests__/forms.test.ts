@@ -24,7 +24,7 @@ describe("Form validation schemas", () => {
       name: "A",
       email: "not-an-email",
       service: "Logo Design",
-      projectDescription: "Too short",
+      projectDescription: "Hi",
     });
 
     expect(parsed.success).toBe(false);
