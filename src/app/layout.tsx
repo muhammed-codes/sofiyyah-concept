@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SITE_CONFIG } from "@/config/site";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -18,12 +21,24 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "SOFIYYAH CONCEPT — Where Creativity Meets Strategy",
-    template: "%s | SOFIYYAH CONCEPT",
+    default: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+    template: `%s | ${SITE_CONFIG.name}`,
   },
-  description:
-    "SOFIYYAH CONCEPT is a strategic creative agency helping businesses build distinctive brand identities, strengthen their visibility, and communicate their value through purposeful creative solutions.",
+  description: SITE_CONFIG.description,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: SITE_CONFIG.name,
+    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+    description: SITE_CONFIG.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+    description: SITE_CONFIG.description,
+  },
 };
 
 export default function RootLayout({
@@ -33,8 +48,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
-      <body className="min-h-screen bg-canvas text-ink antialiased">
-        {children}
+      <body className="flex min-h-screen flex-col bg-canvas text-ink antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xs focus:bg-accent-strong focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-surface-pure"
+        >
+          Skip to main content
+        </a>
+        <SiteHeader />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
       </body>
     </html>
   );
