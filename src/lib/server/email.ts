@@ -23,8 +23,8 @@ export async function sendAgencyNotificationEmail(
   payload: EmailDispatchPayload,
 ): Promise<EmailDispatchResult> {
   const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
-  // TEMPORARY TEST TARGET — switch back to SITE_CONFIG.contact.email after confirming delivery
-  const toEmail = process.env.ENQUIRY_TO_EMAIL?.trim() || "bomaolad@gmail.com";
+  const toEmail =
+    process.env.ENQUIRY_TO_EMAIL?.trim() || SITE_CONFIG.contact.email;
 
   // 1. Optional Web3Forms (free)
   if (web3FormsKey) {
