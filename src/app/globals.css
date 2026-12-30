@@ -126,6 +126,16 @@ body {
   text-transform: uppercase;
 }
 
+/* Hide native scrollbar on custom editorial dropdowns */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Accessible focus ring */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--color-accent-strong);

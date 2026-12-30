@@ -169,7 +169,7 @@ export function EditorialSelect({
           id={listboxId}
           role="listbox"
           aria-labelledby={id}
-          className="absolute left-0 right-0 z-30 mt-1.5 max-h-68 overflow-y-auto rounded-xs border border-border bg-canvas py-1"
+          className="no-scrollbar absolute left-0 right-0 z-30 mt-1.5 max-h-96 overflow-y-auto rounded-xs border border-border bg-canvas py-1"
         >
           {normalized.map((option, index) => {
             const isSelected = option.value === value;
