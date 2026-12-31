@@ -57,7 +57,6 @@ export const ABOUT_CONTENT: AboutContent = {
     isBioPlaceholder: true,
     biographyParagraphs: [
       "[Founder Biography — Awaiting Owner Input] This editorial space is reserved for Sofiyyah's authentic background, creative journey, and perspective on building SOFIYYAH CONCEPT.",
-      "To update this section without editing page layouts, replace `founder.biographyParagraphs` and set `founder.portraitPath` in `src/data/about.ts`.",
     ],
   },
   brandJourney: {
