@@ -180,13 +180,37 @@
   overflow: hidden;
 }
 
-/* ── Mobile Drawer & Dropdown Subtle Arrival ── */
-@keyframes panel-fade-in {
+/* ── Mobile Drawer Curtain Slide & Staggered Link Entrance ── */
+@keyframes drawer-slide-in {
   from {
     opacity: 0;
+    transform: translate3d(100%, 0, 0);
   }
   to {
     opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drawer-slide-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes drawer-item-in {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -201,8 +225,16 @@
   }
 }
 
-.motion-drawer-enter {
-  animation: panel-fade-in var(--duration-ui) var(--ease-editorial) both;
+.motion-drawer-open {
+  animation: drawer-slide-in 480ms var(--ease-curtain) both;
+}
+
+.motion-drawer-close {
+  animation: drawer-slide-out 340ms var(--ease-exit) both;
+}
+
+.motion-drawer-item {
+  animation: drawer-item-in 520ms var(--ease-editorial) both;
 }
 
 .motion-dropdown-enter {
@@ -213,7 +245,9 @@
 @media (prefers-reduced-motion: reduce) {
   .page-enter,
   .hero-enter,
-  .motion-drawer-enter,
+  .motion-drawer-open,
+  .motion-drawer-close,
+  .motion-drawer-item,
   .motion-dropdown-enter {
     animation: none !important;
     opacity: 1 !important;
