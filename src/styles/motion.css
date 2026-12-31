@@ -1,34 +1,53 @@
 /*
  * SOFIYYAH CONCEPT — Editorial Motion System
- * Deliberate, step-by-step GPU-composited reveals and transitions.
+ * Unmistakable, art-directed GPU-composited reveals, curtain wipes,
+ * route transitions, and continuous scroll progress.
  * No hardcoded colours anywhere — references semantic CSS tokens only.
  */
 
 :root {
   /* Signature Editorial Easing Curves */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-micro: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 
   /* Duration Scale */
   --duration-micro: 240ms;
   --duration-ui: 380ms;
-  --duration-reveal: 900ms;
-  --duration-media: 1050ms;
+  --duration-page: 650ms;
+  --duration-reveal: 950ms;
+  --duration-media: 1150ms;
 
   /* Distance & Stagger Scale */
-  --motion-distance-sm: 20px;
-  --motion-distance-md: 36px;
+  --motion-distance-sm: 24px;
+  --motion-distance-md: 48px;
   --motion-stagger: 150ms;
 }
 
 @media (max-width: 767px) {
   :root {
-    --motion-distance-sm: 14px;
-    --motion-distance-md: 24px;
-    --duration-reveal: 750ms;
-    --duration-media: 850ms;
+    --motion-distance-sm: 16px;
+    --motion-distance-md: 30px;
+    --duration-reveal: 800ms;
+    --duration-media: 950ms;
   }
+}
+
+/* ── Route Navigation Editorial Entrance ── */
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-enter {
+  animation: page-arrive var(--duration-page) var(--ease-editorial) both;
 }
 
 /* ── Hero Above-the-Fold Pure CSS Step-by-Step Entrance ── */
@@ -60,7 +79,7 @@
 }
 
 .hero-enter-delay-4 {
-  animation-delay: 620ms;
+  animation-delay: 640ms;
 }
 
 /* ── Scroll-Triggered Editorial Reveal States ── */
@@ -78,7 +97,7 @@
 }
 
 .motion-reveal[data-variant="slide-in"] {
-  transform: translate3d(calc(var(--motion-distance-md) * -0.75), 0, 0);
+  transform: translate3d(calc(var(--motion-distance-md) * -0.8), 0, 0);
 }
 
 .motion-reveal[data-visible="true"] {
@@ -87,18 +106,21 @@
   will-change: auto;
 }
 
-/* ── Portfolio / Portrait Frame Reveal ── */
+/* ── Portfolio / Portrait Editorial Curtain Unveil ── */
 .motion-image-reveal {
   opacity: 0;
-  transform: translate3d(0, var(--motion-distance-md), 0) scale(0.975);
+  clip-path: inset(10% 0% 0% 0%);
+  transform: translate3d(0, var(--motion-distance-sm), 0) scale(1.045);
   transition:
-    opacity var(--duration-media) var(--ease-editorial),
-    transform var(--duration-media) var(--ease-editorial);
-  will-change: opacity, transform;
+    opacity var(--duration-media) var(--ease-curtain),
+    clip-path var(--duration-media) var(--ease-curtain),
+    transform var(--duration-media) var(--ease-curtain);
+  will-change: opacity, clip-path, transform;
 }
 
 .motion-image-reveal[data-visible="true"] {
   opacity: 1;
+  clip-path: inset(0% 0% 0% 0%);
   transform: translate3d(0, 0, 0) scale(1);
   will-change: auto;
 }
@@ -107,7 +129,7 @@
 .motion-hairline {
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform var(--duration-media) var(--ease-editorial);
+  transition: transform var(--duration-media) var(--ease-curtain);
 }
 
 .motion-hairline[data-visible="true"] {
@@ -171,7 +193,7 @@
 @keyframes dropdown-enter {
   from {
     opacity: 0;
-    transform: translate3d(0, -8px, 0);
+    transform: translate3d(0, -10px, 0);
   }
   to {
     opacity: 1;
@@ -189,6 +211,7 @@
 
 /* ── Mandatory Reduced-Motion Accessibility Overrides ── */
 @media (prefers-reduced-motion: reduce) {
+  .page-enter,
   .hero-enter,
   .motion-drawer-enter,
   .motion-dropdown-enter {
@@ -200,6 +223,7 @@
   .motion-reveal,
   .motion-image-reveal {
     opacity: 1 !important;
+    clip-path: none !important;
     transform: none !important;
     transition: none !important;
     will-change: auto !important;

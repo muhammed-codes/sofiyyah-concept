@@ -4,10 +4,12 @@ import { Container } from "@/components/layout/Container";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { LinkButton } from "@/components/ui/Button";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border-subtle bg-canvas/95 backdrop-blur-sm">
+      <ScrollProgress />
       <Container className="flex h-20 items-center justify-between gap-6">
         <Link
           href="/"
