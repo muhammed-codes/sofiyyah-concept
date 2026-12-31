@@ -9,7 +9,9 @@ export interface AboutContent {
     portraitPath: string | null;
     portraitAlt: string;
     isBioPlaceholder: boolean;
+    heading: string;
     biographyParagraphs: string[];
+    motto: string;
   };
   brandJourney: {
     isPlaceholder: boolean;
@@ -35,12 +37,6 @@ export interface AboutContent {
   };
 }
 
-/**
- * CONTENT INTEGRITY NOTICE:
- * Founder biography, portrait photography, and specific brand journey milestones
- * were not supplied in Sofiyyah Concept.pdf. They are clearly flagged below so
- * Sofiyyah can drop in genuine copy and photography without touching any component code.
- */
 export const ABOUT_CONTENT: AboutContent = {
   agencyIntroduction: {
     headline: "Where Creativity Meets Strategy.",
@@ -52,35 +48,39 @@ export const ABOUT_CONTENT: AboutContent = {
   founder: {
     name: "Sofiyyah",
     role: "Founder & Creative Director — By_Sofiyyah",
-    portraitPath: null, // Add "/images/founder/sofiyyah-portrait.jpg" once supplied
-    portraitAlt: "Portrait of Sofiyyah, Founder of SOFIYYAH CONCEPT",
-    isBioPlaceholder: true,
+    portraitPath: "/images/brand/sofiyyah-concept-logo.jpg",
+    portraitAlt: "Official SOFIYYAH CONCEPT monogram logo",
+    isBioPlaceholder: false,
+    heading: "How SOFIYYAH CONCEPT Began",
     biographyParagraphs: [
-      "[Founder Biography — Awaiting Owner Input] This editorial space is reserved for Sofiyyah's authentic background, creative journey, and perspective on building SOFIYYAH CONCEPT.",
+      "SOFIYYAH CONCEPT was born out of a growing passion for creativity and the desire to turn ideas into meaningful visual experiences.",
+      "The name represents more than a design identity. It reflects a commitment to exploring possibilities, approaching creativity with intention and creating visual solutions that communicate effectively.",
+      "Today, SOFIYYAH CONCEPT is growing into a multidisciplinary creative brand built around the belief that every idea deserves thoughtful expression and every design should have a purpose.",
     ],
+    motto: "I create with intention and design with purpose",
   },
   brandJourney: {
-    isPlaceholder: true,
+    isPlaceholder: false,
     summary:
-      "[Brand Journey — Awaiting Owner Input] Reserved for the genuine founding story and key milestones of SOFIYYAH CONCEPT.",
+      "Every idea deserves thoughtful expression and every design should have a purpose.",
     milestones: [
       {
         stage: "Foundation",
-        title: "The Vision Behind SOFIYYAH CONCEPT",
+        title: "Born Out of Passion",
         description:
-          "Placeholder slot for the origin story explaining why Sofiyyah established the agency and the gap she set out to bridge in brand communication.",
+          "SOFIYYAH CONCEPT began with a growing passion for creativity and the desire to turn ideas into meaningful visual experiences.",
       },
       {
-        stage: "Evolution",
-        title: "Developing a Strategic Creative Practice",
+        stage: "Identity",
+        title: "More Than a Design Identity",
         description:
-          "Placeholder slot for how the agency refined its five core disciplines—prioritising strategic visual systems, marketing design, social presence, content, and consultation.",
+          "A commitment to exploring possibilities, approaching creativity with intention, and creating visual solutions that communicate effectively.",
       },
       {
         stage: "Today",
-        title: "Partnering with Growth-Minded Brands",
+        title: "A Multidisciplinary Creative Brand",
         description:
-          "Placeholder slot for the agency's current focus serving startups, SMBs, personal brands, and non-profits with modern editorial standards.",
+          "Growing into a strategic creative practice serving startups, SMBs, personal brands, and non-profits with purposeful, thoughtful expression.",
       },
     ],
   },

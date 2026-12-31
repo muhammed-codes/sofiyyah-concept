@@ -17,11 +17,11 @@ This document tracks all genuine brand assets, business information, and legal c
 
 Ten genuine SOFIYYAH CONCEPT design works have been integrated into `src/data/portfolio.ts` and `public/images/portfolio/`. Additional projects can be added anytime following the same structure.
 
-## 3. About Page Copy
+## 3. About Page Copy — ✅ POPULATED
 
-Update `src/data/about.ts` with:
-- **Founder Biography:** Genuine personal & professional background of Sofiyyah.
-- **Brand Journey:** Real milestones and founding story of SOFIYYAH CONCEPT.
+Genuine brand origin story (*"How SOFIYYAH CONCEPT Began"*), motto, and official brand logo (`public/images/brand/sofiyyah-concept-logo.jpg`) have been integrated into `src/data/about.ts`.
+
+Optional future addition:
 - **Location / Base:** City/country if the agency wishes to display a studio base for local SEO.
 
 ## 4. Testimonials & Social Proof — ✅ POPULATED (4 Written Reviews + 4 Screenshots)

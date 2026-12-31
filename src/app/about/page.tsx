@@ -59,14 +59,15 @@ export default function AboutPage() {
       <section className="border-b border-border-subtle bg-surface/50 py-20 md:py-28">
         <Container>
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            {/* Founder Portrait Frame (4:5) */}
+            {/* Official Brand Logo Frame */}
             <ImageReveal className="lg:col-span-5">
-              <div className="relative aspect-[4/5] w-full overflow-hidden border border-border-subtle bg-canvas">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-border-subtle bg-ink">
                 {founder.portraitPath ? (
                   <Image
                     src={founder.portraitPath}
                     alt={founder.portraitAlt}
                     fill
+                    priority
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover"
                   />
@@ -74,7 +75,7 @@ export default function AboutPage() {
                   <div className="flex h-full flex-col justify-between p-8">
                     <div className="flex items-center justify-between border-b border-border-subtle pb-4">
                       <span className="eyebrow text-accent-strong">
-                        Founder Portrait
+                        Brand Mark
                       </span>
                       <EditorialBadge tone="neutral">
                         Asset Pending
@@ -85,35 +86,19 @@ export default function AboutPage() {
                       <p className="font-editorial text-5xl italic text-ink/25">
                         {SITE_CONFIG.founderSignature}
                       </p>
-                      <p className="mx-auto mt-4 max-w-xs text-xs leading-relaxed text-ink-subtle">
-                        Reserved for high-resolution portrait photography of{" "}
-                        {founder.name} (recommended 4:5 vertical frame).
-                      </p>
-                    </div>
-
-                    <div className="border-t border-border-subtle pt-4 text-xs text-ink-subtle">
-                      Target path:{" "}
-                      <code className="font-mono text-ink">
-                        public/images/founder/sofiyyah-portrait.jpg
-                      </code>
                     </div>
                   </div>
                 )}
               </div>
             </ImageReveal>
 
-            {/* Founder Bio */}
+            {/* How SOFIYYAH CONCEPT Began */}
             <Reveal delay={160} className="lg:col-span-7 lg:pl-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <p className="eyebrow text-accent-strong">The Founder</p>
-                {founder.isBioPlaceholder ? (
-                  <EditorialBadge tone="accent">
-                    Owner Copy Pending
-                  </EditorialBadge>
-                ) : null}
-              </div>
+              <p className="eyebrow text-accent-strong">The Story</p>
 
-              <h2 className="heading-section mt-4 text-ink">{founder.name}</h2>
+              <h2 className="heading-section mt-4 text-ink">
+                {founder.heading}
+              </h2>
               <p className="mt-1.5 text-sm font-medium uppercase tracking-[0.1em] text-ink-subtle">
                 {founder.role}
               </p>
@@ -127,6 +112,10 @@ export default function AboutPage() {
                     {paragraph}
                   </p>
                 ))}
+
+                <blockquote className="mt-8 border-l-2 border-accent-strong pl-5 font-editorial text-2xl italic leading-snug text-ink sm:text-3xl">
+                  &ldquo;{founder.motto}&rdquo;
+                </blockquote>
               </div>
             </Reveal>
           </div>
