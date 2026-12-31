@@ -17,7 +17,7 @@ export interface EmailDispatchResult {
  * Sends enquiry & consultation emails using completely free services
  * with zero custom-domain requirement:
  * 1. Web3Forms (optional, free — set WEB3FORMS_ACCESS_KEY if preferred)
- * 2. FormSubmit AJAX (default, 100% free & unlimited — delivers directly to sofiyyahfahola@gmail.com)
+ * 2. FormSubmit AJAX (default, 100% free & unlimited — delivers directly to sofiyyahfashola@gmail.com)
  */
 export async function sendAgencyNotificationEmail(
   payload: EmailDispatchPayload,

@@ -95,7 +95,7 @@ SOFIYYAH CONCEPT is a strategic creative agency helping businesses build distinc
    - Do not invent pricing, turnaround timelines, refund policies, or guarantees.
 7. **Contact Us (`/contact`)**
    - Direct WhatsApp contact (`+2348127967363`, formatted `https://wa.me/2348127967363`)
-   - Clickable business email (`sofiyyahfahola@gmail.com`)
+   - Clickable business email (`sofiyyahfashola@gmail.com`)
    - Professional enquiry form with server-side & client-side validation, spam protection (honeypot + rate limiting), loading/success/error states, and real server-side submission handling (Resend/SMTP email delivery when configured, with clear setup documentation and safe error handling if unconfigured).
    - Fields: Name (required), Email (required), Business/Brand Name (optional), Service of Interest (required), Project Description (required), Budget Range (optional), Additional Information (optional).
    - Social media links section (configured cleanly with pending-URL handling so no fake URLs are published).
@@ -179,7 +179,7 @@ SOFIYYAH CONCEPT is a strategic creative agency helping businesses build distinc
 - [ ] All 5 actual services presented accurately; zero mentions of logo design as an offered service.
 - [ ] Portfolio category filtering (`View All` + 5 required categories) and case study pages work end-to-end.
 - [ ] Contact enquiry form and Consultation request form validate inputs, handle loading/success/error states, protect against spam, and connect to a real server API route.
-- [ ] Direct WhatsApp (`+2348127967363`) and email (`sofiyyahfahola@gmail.com`) actions work across Contact, Consultation, and Footer.
+- [ ] Direct WhatsApp (`+2348127967363`) and email (`sofiyyahfashola@gmail.com`) actions work across Contact, Consultation, and Footer.
 - [ ] Testimonials page gracefully handles empty genuine state while supporting written quotes, screenshots, logos, and results.
 - [ ] Strict TypeScript (`tsc --noEmit`), ESLint, unit tests, and production `next build` all pass with zero errors.
 - [ ] Verified visually across desktop, tablet, and mobile viewports in a real browser.

@@ -36,7 +36,7 @@ export const SITE_CONFIG = {
     alt: "SOFIYYAH CONCEPT — Where Creativity Meets Strategy.",
   },
   contact: {
-    email: "sofiyyahfahola@gmail.com",
+    email: "sofiyyahfashola@gmail.com",
     whatsappDisplay: "+234 812 796 7363",
     whatsappRaw: "2348127967363",
   },

@@ -30,7 +30,7 @@ describe("SOFIYYAH CONCEPT business requirements & integrity guards", () => {
   });
 
   it("uses the exact supplied WhatsApp and business email contact details", () => {
-    expect(SITE_CONFIG.contact.email).toBe("sofiyyahfahola@gmail.com");
+    expect(SITE_CONFIG.contact.email).toBe("sofiyyahfashola@gmail.com");
     expect(SITE_CONFIG.contact.whatsappRaw).toBe("2348127967363");
     expect(getWhatsAppUrl("Hello")).toBe(
       "https://wa.me/2348127967363?text=Hello",

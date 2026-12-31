@@ -57,7 +57,7 @@ Copy `.env.example` to `.env.local` if you want to override defaults:
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
 # Target inbox for live enquiry & consultation emails (free via FormSubmit by default)
-ENQUIRY_TO_EMAIL=sofiyyahfahola@gmail.com
+ENQUIRY_TO_EMAIL=sofiyyahfashola@gmail.com
 
 # Optional: Free Web3Forms access key (web3forms.com) if preferred over FormSubmit
 WEB3FORMS_ACCESS_KEY=
@@ -66,7 +66,7 @@ WEB3FORMS_ACCESS_KEY=
 NEXT_PUBLIC_PLAUSIBLE_DOMAIN=
 ```
 
-> **Note:** Forms deliver directly to `sofiyyahfahola@gmail.com` for free via **FormSubmit** with zero API key or custom domain required. On the very first submission from the live URL, FormSubmit sends a one-time activation link to `sofiyyahfahola@gmail.com`—once clicked, all future submissions arrive directly in her inbox.
+> **Note:** Forms deliver directly to `sofiyyahfashola@gmail.com` for free via **FormSubmit** with zero API key or custom domain required. On the very first submission from the live URL, FormSubmit sends a one-time activation link to `sofiyyahfashola@gmail.com`—once clicked, all future submissions arrive directly in her inbox.
 
 ---
 

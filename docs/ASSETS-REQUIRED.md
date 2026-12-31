@@ -43,9 +43,9 @@ Update `src/config/site.ts` (`socialLinks`) with official profile URLs:
 
 Configure in `.env.local` (see `.env.example`):
 - `NEXT_PUBLIC_SITE_URL` — Final production domain (deferred until domain registration).
-- `RESEND_API_KEY` — Free-tier Resend API key for delivering enquiry & consultation emails to `sofiyyahfahola@gmail.com`.
+- `RESEND_API_KEY` — Free-tier Resend API key for delivering enquiry & consultation emails to `sofiyyahfashola@gmail.com`.
 - `ENQUIRY_FROM_EMAIL` — Verified sender address in Resend (e.g., `enquiries@yourdomain.com`).
-- `ENQUIRY_TO_EMAIL` — Defaults to `sofiyyahfahola@gmail.com`.
+- `ENQUIRY_TO_EMAIL` — Defaults to `sofiyyahfashola@gmail.com`.
 - `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` or `NEXT_PUBLIC_GA_ID` (optional) — Privacy-friendly analytics once domain is live.
 
 ## 7. Legal Policy Confirmations

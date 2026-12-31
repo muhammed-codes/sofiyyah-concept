@@ -79,6 +79,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "Enquiries & Consultations",
     question: "Can I reach SOFIYYAH CONCEPT directly without filling out a form?",
     answer:
-      "Yes. You can message us directly on WhatsApp at +234 812 796 7363 or email sofiyyahfahola@gmail.com. Including a brief overview of your brand and the service you are interested in helps us respond more effectively.",
+      "Yes. You can message us directly on WhatsApp at +234 812 796 7363 or email sofiyyahfashola@gmail.com. Including a brief overview of your brand and the service you are interested in helps us respond more effectively.",
   },
 ];

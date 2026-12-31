@@ -16,7 +16,7 @@ import { LinkButton } from "@/components/ui/Button";
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact Us",
   description:
-    "Contact SOFIYYAH CONCEPT via our project enquiry form, WhatsApp (+234 812 796 7363), or email (sofiyyahfahola@gmail.com).",
+    "Contact SOFIYYAH CONCEPT via our project enquiry form, WhatsApp (+234 812 796 7363), or email (sofiyyahfashola@gmail.com).",
   path: "/contact",
 });
 

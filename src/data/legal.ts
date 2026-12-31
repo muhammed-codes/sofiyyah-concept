@@ -21,7 +21,7 @@ export const PRIVACY_POLICY_SECTIONS: LegalSection[] = [
     bullets: [
       "Contact details: your name, email address, and (if provided on the consultation form) WhatsApp or phone number.",
       "Project context: your business or brand name (optional), service of interest, project description or consultation goals, preferred contact method, preferred timeframe, and any optional budget or additional notes you provide.",
-      "Direct communications: messages and attachments you send directly to us via email (sofiyyahfahola@gmail.com) or WhatsApp (+234 812 796 7363).",
+      "Direct communications: messages and attachments you send directly to us via email (sofiyyahfashola@gmail.com) or WhatsApp (+234 812 796 7363).",
     ],
   },
   {
