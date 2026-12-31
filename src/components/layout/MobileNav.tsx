@@ -57,7 +57,7 @@ export function MobileNav() {
               role="dialog"
               aria-modal="true"
               aria-label="Site navigation"
-              className="fixed inset-0 z-50 flex h-[100dvh] flex-col bg-ink text-ink-on-dark"
+              className="motion-drawer-enter fixed inset-0 z-50 flex h-[100dvh] flex-col bg-ink text-ink-on-dark"
             >
               <div className="flex items-center justify-between border-b border-border-dark px-5 py-5 sm:px-8">
                 <Link

@@ -61,12 +61,15 @@ export function Accordion({ items, defaultOpenId }: AccordionProps) {
               id={panelId}
               role="region"
               aria-labelledby={triggerId}
-              hidden={!isOpen}
-              className="pb-6 pr-8"
+              aria-hidden={!isOpen}
+              data-open={isOpen ? "true" : "false"}
+              className="accordion-panel"
             >
-              <p className="max-w-3xl text-sm leading-relaxed text-ink-muted sm:text-base">
-                {item.answer}
-              </p>
+              <div className="accordion-panel-inner">
+                <p className="max-w-3xl pb-6 pr-8 text-sm leading-relaxed text-ink-muted sm:text-base">
+                  {item.answer}
+                </p>
+              </div>
             </div>
           </div>
         );

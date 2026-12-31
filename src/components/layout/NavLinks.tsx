@@ -21,20 +21,15 @@ export function NavLinks() {
               <Link
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
+                data-active={isActive ? "true" : undefined}
                 className={cn(
-                  "relative py-1 text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-200",
+                  "editorial-underline relative py-1 text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-200",
                   isActive
                     ? "text-accent-strong"
                     : "text-ink-muted hover:text-ink",
                 )}
               >
                 {item.label}
-                {isActive ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-1 h-px bg-accent-strong"
-                  />
-                ) : null}
               </Link>
             </li>
           );
