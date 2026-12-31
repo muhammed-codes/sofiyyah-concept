@@ -20,7 +20,7 @@ export function LegalDocument({
   return (
     <article className="pt-14 pb-20 md:pt-20 md:pb-28">
       <Container>
-        <div className="border-b border-border-subtle pb-12">
+        <div className="hero-enter border-b border-border-subtle pb-12">
           <SectionHeading
             as="h1"
             eyebrow={eyebrow}

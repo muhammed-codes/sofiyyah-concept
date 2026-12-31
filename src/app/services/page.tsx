@@ -6,6 +6,7 @@ import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { LinkButton } from "@/components/ui/Button";
 import { ConversionBand } from "@/components/sections/ConversionBand";
+import { Reveal } from "@/components/motion/reveal";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Services",
@@ -21,7 +22,7 @@ export default function ServicesPage() {
       <section className="border-b border-border-subtle pt-14 pb-16 md:pt-20 md:pb-24">
         <Container>
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+            <div className="hero-enter lg:col-span-8">
               <SectionHeading
                 as="h1"
                 eyebrow="Our Services"
@@ -30,7 +31,7 @@ export default function ServicesPage() {
               />
             </div>
 
-            <div className="border-l border-border pl-6 lg:col-span-4">
+            <div className="hero-enter hero-enter-delay-1 border-l border-border pl-6 lg:col-span-4">
               <p className="eyebrow text-accent-strong">Scope Clarity</p>
               <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
                 SOFIYYAH CONCEPT focuses strictly on the five disciplines below.
@@ -78,7 +79,7 @@ export default function ServicesPage() {
             <Container>
               <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
                 {/* Left Column: Title, Overview & Scope Note */}
-                <div className="lg:col-span-5">
+                <Reveal className="lg:col-span-5">
                   <p className="eyebrow text-accent-strong">
                     Service {service.index}
                   </p>
@@ -105,10 +106,10 @@ export default function ServicesPage() {
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </LinkButton>
                   </div>
-                </div>
+                </Reveal>
 
                 {/* Right Column: Structured Strategic Matrix */}
-                <div className="space-y-8 lg:col-span-7">
+                <Reveal delay={160} className="space-y-8 lg:col-span-7">
                   <div className="grid grid-cols-1 gap-8 border-b border-border-subtle pb-8 md:grid-cols-2">
                     <div>
                       <h3 className="eyebrow text-ink-subtle">
@@ -172,7 +173,7 @@ export default function ServicesPage() {
                       {service.potentialOutcome}
                     </p>
                   </div>
-                </div>
+                </Reveal>
               </div>
             </Container>
           </article>

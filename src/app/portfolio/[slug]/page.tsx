@@ -10,6 +10,8 @@ import { EditorialBadge } from "@/components/ui/EditorialBadge";
 import { PortfolioArtwork } from "@/components/portfolio/PortfolioArtwork";
 import { LinkButton } from "@/components/ui/Button";
 import { ConversionBand } from "@/components/sections/ConversionBand";
+import { Reveal } from "@/components/motion/reveal";
+import { ImageReveal } from "@/components/motion/image-reveal";
 
 interface CaseStudyPageProps {
   params: Promise<{ slug: string }>;
@@ -69,7 +71,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             </Link>
 
             <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-8">
+              <div className="hero-enter lg:col-span-8">
                 <div className="flex flex-wrap items-center gap-3">
                   <p className="eyebrow text-accent-strong">
                     {project.category}
@@ -86,7 +88,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 </p>
               </div>
 
-              <dl className="grid grid-cols-2 gap-6 border-t border-border-subtle pt-6 text-sm lg:col-span-4 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+              <dl className="hero-enter hero-enter-delay-1 grid grid-cols-2 gap-6 border-t border-border-subtle pt-6 text-sm lg:col-span-4 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
                 <div>
                   <dt className="eyebrow text-ink-subtle">Client / Brand</dt>
                   <dd className="mt-1.5 text-ink">{project.client}</dd>
@@ -107,11 +109,13 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         {/* Primary Visual Plate */}
         <section className="border-b border-border-subtle py-12 md:py-16">
           <Container>
-            <PortfolioArtwork
-              project={project}
-              aspectClassName="aspect-[4/5] max-h-[46rem] mx-auto max-w-4xl"
-              priority
-            />
+            <ImageReveal>
+              <PortfolioArtwork
+                project={project}
+                aspectClassName="aspect-[4/5] max-h-[46rem] mx-auto max-w-4xl"
+                priority
+              />
+            </ImageReveal>
             {project.isSample ? (
               <p className="mt-4 text-xs text-ink-subtle">
                 Illustrative framework plate. Genuine client photography and
@@ -130,7 +134,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <Container>
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
               {/* Left Sticky Scope & Deliverables */}
-              <aside className="space-y-10 lg:col-span-4">
+              <Reveal className="space-y-10 lg:col-span-4">
                 <div>
                   <h2 className="eyebrow text-accent-strong">Creative Scope</h2>
                   <ul className="mt-4 space-y-2 border-t border-border-subtle pt-4 text-sm text-ink-muted">
@@ -154,10 +158,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                     ))}
                   </ul>
                 </div>
-              </aside>
+              </Reveal>
 
               {/* Right Narrative Columns */}
-              <div className="space-y-12 lg:col-span-8 lg:pl-6">
+              <Reveal delay={160} className="space-y-12 lg:col-span-8 lg:pl-6">
                 <div>
                   <h2 className="heading-section text-ink">The Challenge</h2>
                   <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
@@ -198,7 +202,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </LinkButton>
                 </div>
-              </div>
+              </Reveal>
             </div>
           </Container>
         </section>

@@ -26,16 +26,18 @@ export default function ContactPage() {
   return (
     <section className="pt-14 pb-20 md:pt-20 md:pb-28">
       <Container>
-        <SectionHeading
-          as="h1"
-          eyebrow="Contact Us"
-          title="Let us discuss your brand and creative goals."
-          description="Use the enquiry form to outline your project, or connect with SOFIYYAH CONCEPT directly on WhatsApp or via email."
-        />
+        <div className="hero-enter">
+          <SectionHeading
+            as="h1"
+            eyebrow="Contact Us"
+            title="Let us discuss your brand and creative goals."
+            description="Use the enquiry form to outline your project, or connect with SOFIYYAH CONCEPT directly on WhatsApp or via email."
+          />
+        </div>
 
         <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Direct Channels Column */}
-          <aside className="space-y-8 lg:col-span-5">
+          <aside className="hero-enter hero-enter-delay-1 space-y-8 lg:col-span-5">
             <div className="border border-border-subtle bg-canvas p-7">
               <div className="flex items-center gap-3 text-accent-strong">
                 <MessageSquare className="h-5 w-5" aria-hidden="true" />
@@ -121,7 +123,7 @@ export default function ContactPage() {
           </aside>
 
           {/* Enquiry Form Column */}
-          <div className="lg:col-span-7">
+          <div className="hero-enter hero-enter-delay-2 lg:col-span-7">
             <Suspense
               fallback={
                 <div className="border border-border-subtle bg-surface/50 p-10 text-sm text-ink-subtle">

@@ -39,16 +39,18 @@ export default function ConsultationPage() {
   return (
     <section className="pt-14 pb-20 md:pt-20 md:pb-28">
       <Container>
-        <SectionHeading
-          as="h1"
-          eyebrow="Book a Consultation"
-          title="Start with strategic clarity."
-          description="Request a one-on-one creative consultation to audit your brand presentation, plan an upcoming campaign, or align on visual direction. Choose either the request form or direct WhatsApp booking."
-        />
+        <div className="hero-enter">
+          <SectionHeading
+            as="h1"
+            eyebrow="Book a Consultation"
+            title="Start with strategic clarity."
+            description="Request a one-on-one creative consultation to audit your brand presentation, plan an upcoming campaign, or align on visual direction. Choose either the request form or direct WhatsApp booking."
+          />
+        </div>
 
         <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left Column: Direct WhatsApp Option + What Happens Next */}
-          <aside className="space-y-8 lg:col-span-5">
+          <aside className="hero-enter hero-enter-delay-1 space-y-8 lg:col-span-5">
             <div className="bg-ink p-8 text-ink-on-dark">
               <div className="flex items-center gap-3 text-accent">
                 <MessageSquare className="h-5 w-5" aria-hidden="true" />
@@ -104,7 +106,7 @@ export default function ConsultationPage() {
           </aside>
 
           {/* Right Column: Form-Based Consultation Request */}
-          <div className="lg:col-span-7">
+          <div className="hero-enter hero-enter-delay-2 lg:col-span-7">
             <ConsultationForm />
           </div>
         </div>

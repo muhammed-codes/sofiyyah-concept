@@ -22,7 +22,7 @@ export default function PortfolioPage() {
       <section className="pt-14 pb-20 md:pt-20 md:pb-28">
         <Container>
           <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+            <div className="hero-enter lg:col-span-8">
               <SectionHeading
                 as="h1"
                 eyebrow="Portfolio / Our Work"

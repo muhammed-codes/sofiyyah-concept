@@ -5,6 +5,8 @@ import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Accordion } from "@/components/ui/Accordion";
 import { ConversionBand } from "@/components/sections/ConversionBand";
+import { Reveal } from "@/components/motion/reveal";
+import { getStaggerDelay } from "@/lib/motion/motion-config";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "FAQs",
@@ -18,12 +20,14 @@ export default function FaqsPage() {
     <>
       <section className="border-b border-border-subtle pt-14 pb-16 md:pt-20 md:pb-20">
         <Container>
-          <SectionHeading
-            as="h1"
-            eyebrow="Frequently Asked Questions"
-            title="Clear answers before we begin."
-            description="Everything you need to know about our services, what is included in our scope, how engagements work, and how to request a consultation."
-          />
+          <div className="hero-enter">
+            <SectionHeading
+              as="h1"
+              eyebrow="Frequently Asked Questions"
+              title="Clear answers before we begin."
+              description="Everything you need to know about our services, what is included in our scope, how engagements work, and how to request a consultation."
+            />
+          </div>
         </Container>
       </section>
 
@@ -35,8 +39,9 @@ export default function FaqsPage() {
             );
 
             return (
-              <div
+              <Reveal
                 key={category}
+                delay={getStaggerDelay(categoryIndex, 120)}
                 className="grid grid-cols-1 gap-8 lg:grid-cols-12"
               >
                 <div className="lg:col-span-4">
@@ -54,7 +59,7 @@ export default function FaqsPage() {
                     }
                   />
                 </div>
-              </div>
+              </Reveal>
             );
           })}
         </Container>

@@ -7,6 +7,9 @@ import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { EditorialBadge } from "@/components/ui/EditorialBadge";
 import { ConversionBand } from "@/components/sections/ConversionBand";
+import { Reveal } from "@/components/motion/reveal";
+import { ImageReveal } from "@/components/motion/image-reveal";
+import { getStaggerDelay } from "@/lib/motion/motion-config";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About Us",
@@ -30,7 +33,7 @@ export default function AboutPage() {
       <section className="border-b border-border-subtle pt-14 pb-16 md:pt-20 md:pb-24">
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <div className="hero-enter lg:col-span-5">
               <SectionHeading
                 as="h1"
                 eyebrow="About SOFIYYAH CONCEPT"
@@ -38,7 +41,7 @@ export default function AboutPage() {
               />
             </div>
 
-            <div className="space-y-5 lg:col-span-7 lg:pt-10">
+            <div className="hero-enter hero-enter-delay-1 space-y-5 lg:col-span-7 lg:pt-10">
               {agencyIntroduction.paragraphs.map((paragraph) => (
                 <p
                   key={paragraph}
@@ -57,7 +60,7 @@ export default function AboutPage() {
         <Container>
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             {/* Founder Portrait Frame (4:5) */}
-            <div className="lg:col-span-5">
+            <ImageReveal className="lg:col-span-5">
               <div className="relative aspect-[4/5] w-full overflow-hidden border border-border-subtle bg-canvas">
                 {founder.portraitPath ? (
                   <Image
@@ -97,10 +100,10 @@ export default function AboutPage() {
                   </div>
                 )}
               </div>
-            </div>
+            </ImageReveal>
 
             {/* Founder Bio */}
-            <div className="lg:col-span-7 lg:pl-4">
+            <Reveal delay={160} className="lg:col-span-7 lg:pl-4">
               <div className="flex flex-wrap items-center gap-3">
                 <p className="eyebrow text-accent-strong">The Founder</p>
                 {founder.isBioPlaceholder ? (
@@ -125,7 +128,7 @@ export default function AboutPage() {
                   </p>
                 ))}
               </div>
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -148,16 +151,18 @@ export default function AboutPage() {
           </div>
 
           <ol className="mt-12 grid grid-cols-1 gap-8 border-t border-border-subtle pt-10 md:grid-cols-3">
-            {brandJourney.milestones.map((item) => (
-              <li
-                key={item.stage}
-                className="flex flex-col border border-border-subtle bg-surface/40 p-7"
-              >
-                <span className="eyebrow text-accent-strong">{item.stage}</span>
-                <h3 className="heading-card mt-3 text-ink">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                  {item.description}
-                </p>
+            {brandJourney.milestones.map((item, index) => (
+              <li key={item.stage}>
+                <Reveal
+                  delay={getStaggerDelay(index, 160)}
+                  className="flex h-full flex-col border border-border-subtle bg-surface/40 p-7"
+                >
+                  <span className="eyebrow text-accent-strong">{item.stage}</span>
+                  <h3 className="heading-card mt-3 text-ink">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                    {item.description}
+                  </p>
+                </Reveal>
               </li>
             ))}
           </ol>
@@ -179,22 +184,24 @@ export default function AboutPage() {
 
             <div className="lg:col-span-7">
               <ol className="divide-y divide-border-dark border-y border-border-dark">
-                {creativePhilosophy.principles.map((principle) => (
-                  <li
-                    key={principle.index}
-                    className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:gap-6"
-                  >
-                    <span className="eyebrow text-accent sm:col-span-2">
-                      {principle.index}
-                    </span>
-                    <div className="sm:col-span-10">
-                      <h3 className="heading-card text-ink-on-dark">
-                        {principle.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-ink-on-dark-muted">
-                        {principle.description}
-                      </p>
-                    </div>
+                {creativePhilosophy.principles.map((principle, index) => (
+                  <li key={principle.index}>
+                    <Reveal
+                      delay={getStaggerDelay(index, 150)}
+                      className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:gap-6"
+                    >
+                      <span className="eyebrow text-accent sm:col-span-2">
+                        {principle.index}
+                      </span>
+                      <div className="sm:col-span-10">
+                        <h3 className="heading-card text-ink-on-dark">
+                          {principle.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-ink-on-dark-muted">
+                          {principle.description}
+                        </p>
+                      </div>
+                    </Reveal>
                   </li>
                 ))}
               </ol>

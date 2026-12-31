@@ -4,6 +4,8 @@ import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { ConversionBand } from "@/components/sections/ConversionBand";
+import { Reveal } from "@/components/motion/reveal";
+import { getStaggerDelay } from "@/lib/motion/motion-config";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Testimonials",
@@ -40,12 +42,14 @@ export default function TestimonialsPage() {
     <>
       <section className="border-b border-border-subtle pt-14 pb-16 md:pt-20 md:pb-20">
         <Container>
-          <SectionHeading
-            as="h1"
-            eyebrow="Testimonials & Social Proof"
-            title="Trust earned through real work, never manufactured claims."
-            description="Every client quote, feedback capture, brand mark, and outcome shared by SOFIYYAH CONCEPT is genuine and published with permission."
-          />
+          <div className="hero-enter">
+            <SectionHeading
+              as="h1"
+              eyebrow="Testimonials & Social Proof"
+              title="Trust earned through real work, never manufactured claims."
+              description="Every client quote, feedback capture, brand mark, and outcome shared by SOFIYYAH CONCEPT is genuine and published with permission."
+            />
+          </div>
         </Container>
       </section>
 
@@ -61,18 +65,17 @@ export default function TestimonialsPage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {SOCIAL_PROOF_STANDARDS.map((item) => (
-              <div
-                key={item.title}
-                className="border border-border-subtle bg-canvas p-6"
-              >
-                <h3 className="text-sm font-semibold uppercase tracking-[0.08em] text-ink">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                  {item.description}
-                </p>
-              </div>
+            {SOCIAL_PROOF_STANDARDS.map((item, index) => (
+              <Reveal key={item.title} delay={getStaggerDelay(index, 140)}>
+                <div className="h-full border border-border-subtle bg-canvas p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.08em] text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                    {item.description}
+                  </p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </Container>
