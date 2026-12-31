@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ArtworkVariant, PortfolioProject } from "@/types/content";
+import { PortfolioCarousel } from "@/components/portfolio/PortfolioCarousel";
 import { cn } from "@/lib/utils/cn";
 
 interface PortfolioArtworkProps {
@@ -51,7 +52,13 @@ export function PortfolioArtwork({
         className,
       )}
     >
-      {project.coverImage ? (
+      {project.gallery && project.gallery.length > 1 ? (
+        <PortfolioCarousel
+          items={project.gallery}
+          projectTitle={project.title}
+          priority={priority}
+        />
+      ) : project.coverImage ? (
         <div className="relative h-full w-full p-4 sm:p-6">
           <div className="relative h-full w-full">
             <Image

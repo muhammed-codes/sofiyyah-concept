@@ -39,6 +39,11 @@ export type ArtworkVariant =
   | "campaign"
   | "direction";
 
+export interface PortfolioGalleryItem {
+  src: string;
+  alt: string;
+}
+
 export interface PortfolioProject {
   slug: string;
   title: string;
@@ -50,6 +55,7 @@ export interface PortfolioProject {
   featured: boolean;
   coverImage?: string;
   coverAlt: string;
+  gallery?: PortfolioGalleryItem[];
   artworkVariant: ArtworkVariant;
   creativeScope: string[];
   challenge: string;
