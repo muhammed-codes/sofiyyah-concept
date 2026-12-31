@@ -1,5 +1,7 @@
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/components/motion/reveal";
+import { getStaggerDelay } from "@/lib/motion/motion-config";
 
 const ENGAGEMENT_STEPS = [
   {
@@ -45,22 +47,24 @@ export function ProcessEthosSection() {
 
           <div className="lg:col-span-7">
             <ol className="divide-y divide-border-dark border-y border-border-dark">
-              {ENGAGEMENT_STEPS.map((item) => (
-                <li
-                  key={item.step}
-                  className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:gap-6"
-                >
-                  <span className="eyebrow text-accent sm:col-span-2">
-                    {item.step}
-                  </span>
-                  <div className="sm:col-span-10">
-                    <h3 className="heading-card text-ink-on-dark">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-ink-on-dark-muted">
-                      {item.description}
-                    </p>
-                  </div>
+              {ENGAGEMENT_STEPS.map((item, index) => (
+                <li key={item.step}>
+                  <Reveal
+                    delay={getStaggerDelay(index, 65)}
+                    className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:gap-6"
+                  >
+                    <span className="eyebrow text-accent sm:col-span-2">
+                      {item.step}
+                    </span>
+                    <div className="sm:col-span-10">
+                      <h3 className="heading-card text-ink-on-dark">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-ink-on-dark-muted">
+                        {item.description}
+                      </p>
+                    </div>
+                  </Reveal>
                 </li>
               ))}
             </ol>

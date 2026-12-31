@@ -22,7 +22,10 @@ export const MOTION_CONFIG = {
   },
 } as const;
 
-export function getStaggerDelay(index: number, stepMs = MOTION_CONFIG.staggerStepMs): number {
+export function getStaggerDelay(
+  index: number,
+  stepMs: number = MOTION_CONFIG.staggerStepMs,
+): number {
   const clamped = Math.max(0, Math.min(index, MOTION_CONFIG.maxStaggerSteps));
   return clamped * stepMs;
 }

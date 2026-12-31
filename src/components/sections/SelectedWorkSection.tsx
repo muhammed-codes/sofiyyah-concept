@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PortfolioCard } from "@/components/portfolio/PortfolioCard";
 import { LinkButton } from "@/components/ui/Button";
+import { ImageReveal } from "@/components/motion/image-reveal";
 
 export function SelectedWorkSection() {
   const featured = getFeaturedProjects();
@@ -28,40 +29,40 @@ export function SelectedWorkSection() {
         {/* Staggered Asymmetric Editorial Gallery */}
         <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-16 lg:grid-cols-12">
           {first ? (
-            <div className="lg:col-span-7">
+            <ImageReveal className="lg:col-span-7">
               <PortfolioCard
                 project={first}
                 aspectClassName="aspect-[5/5]"
                 priority
               />
-            </div>
+            </ImageReveal>
           ) : null}
 
           {second ? (
-            <div className="lg:col-span-5 lg:pt-14">
+            <ImageReveal delay={80} className="lg:col-span-5 lg:pt-14">
               <PortfolioCard
                 project={second}
                 aspectClassName="aspect-[4/5]"
               />
-            </div>
+            </ImageReveal>
           ) : null}
 
           {third ? (
-            <div className="lg:col-span-5">
+            <ImageReveal className="lg:col-span-5">
               <PortfolioCard
                 project={third}
                 aspectClassName="aspect-[4/5]"
               />
-            </div>
+            </ImageReveal>
           ) : null}
 
           {fourth ? (
-            <div className="lg:col-span-7 lg:pt-10">
+            <ImageReveal delay={80} className="lg:col-span-7 lg:pt-10">
               <PortfolioCard
                 project={fourth}
                 aspectClassName="aspect-[5/5]"
               />
-            </div>
+            </ImageReveal>
           ) : null}
         </div>
       </Container>

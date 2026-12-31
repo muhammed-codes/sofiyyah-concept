@@ -10,6 +10,9 @@ import {
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { LinkButton } from "@/components/ui/Button";
+import { Reveal } from "@/components/motion/reveal";
+import { ImageReveal } from "@/components/motion/image-reveal";
+import { getStaggerDelay } from "@/lib/motion/motion-config";
 
 interface TestimonialsSectionProps {
   compact?: boolean;
@@ -87,19 +90,18 @@ export function TestimonialsSection({
             {(compact
               ? WRITTEN_TESTIMONIALS.slice(0, 2)
               : WRITTEN_TESTIMONIALS
-            ).map((item) => (
-              <figure
-                key={item.id}
-                className="flex flex-col justify-between border border-border-subtle bg-surface/60 p-8"
-              >
-                <blockquote className="font-editorial text-2xl leading-snug text-ink">
-                  &ldquo;{item.quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-6 border-t border-border-subtle pt-4 text-sm">
-                  <p className="font-semibold text-ink">{item.authorName}</p>
-                  <p className="text-ink-subtle">{item.roleOrBrand}</p>
-                </figcaption>
-              </figure>
+            ).map((item, index) => (
+              <Reveal key={item.id} delay={getStaggerDelay(index, 75)}>
+                <figure className="flex h-full flex-col justify-between border border-border-subtle bg-surface/60 p-8">
+                  <blockquote className="font-editorial text-2xl leading-snug text-ink">
+                    &ldquo;{item.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-6 border-t border-border-subtle pt-4 text-sm">
+                    <p className="font-semibold text-ink">{item.authorName}</p>
+                    <p className="text-ink-subtle">{item.roleOrBrand}</p>
+                  </figcaption>
+                </figure>
+              </Reveal>
             ))}
           </div>
         ) : null}
@@ -132,24 +134,23 @@ export function TestimonialsSection({
               Unedited Client Feedback &amp; Recognition
             </h3>
             <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-              {CLIENT_FEEDBACK_SCREENSHOTS.map((shot) => (
-                <figure
-                  key={shot.id}
-                  className="flex flex-col border border-border-subtle bg-surface/65 p-5"
-                >
-                  <div className="relative aspect-[4/4] w-full overflow-hidden border border-border-subtle bg-ink">
-                    <Image
-                      src={shot.imageSrc}
-                      alt={shot.alt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 48vw"
-                      className="object-contain p-2"
-                    />
-                  </div>
-                  <figcaption className="mt-4 text-xs leading-relaxed text-ink-muted">
-                    {shot.caption}
-                  </figcaption>
-                </figure>
+              {CLIENT_FEEDBACK_SCREENSHOTS.map((shot, index) => (
+                <ImageReveal key={shot.id} delay={getStaggerDelay(index % 2, 80)}>
+                  <figure className="flex h-full flex-col border border-border-subtle bg-surface/65 p-5">
+                    <div className="relative aspect-[4/4] w-full overflow-hidden border border-border-subtle bg-ink">
+                      <Image
+                        src={shot.imageSrc}
+                        alt={shot.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 48vw"
+                        className="object-contain p-2"
+                      />
+                    </div>
+                    <figcaption className="mt-4 text-xs leading-relaxed text-ink-muted">
+                      {shot.caption}
+                    </figcaption>
+                  </figure>
+                </ImageReveal>
               ))}
             </div>
           </div>

@@ -14,6 +14,7 @@ import {
   type PortfolioFilterValue,
 } from "@/lib/utils/portfolio";
 import { PortfolioCard } from "@/components/portfolio/PortfolioCard";
+import { ImageReveal } from "@/components/motion/image-reveal";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils/cn";
 
@@ -132,8 +133,9 @@ export function PortfolioExplorer({ projects }: PortfolioExplorerProps) {
               !isWide && index % 3 === 1 ? "lg:pt-10" : undefined;
 
             return (
-              <div
+              <ImageReveal
                 key={project.slug}
+                delay={index % 2 === 1 ? 75 : 0}
                 className={cn(colSpanClass, offsetClass)}
               >
                 <PortfolioCard
@@ -141,7 +143,7 @@ export function PortfolioExplorer({ projects }: PortfolioExplorerProps) {
                   aspectClassName={isWide ? "aspect-[5/5]" : "aspect-[4/5]"}
                   priority={index === 0}
                 />
-              </div>
+              </ImageReveal>
             );
           })}
         </div>
