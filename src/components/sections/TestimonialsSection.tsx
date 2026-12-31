@@ -91,7 +91,7 @@ export function TestimonialsSection({
               ? WRITTEN_TESTIMONIALS.slice(0, 2)
               : WRITTEN_TESTIMONIALS
             ).map((item, index) => (
-              <Reveal key={item.id} delay={getStaggerDelay(index, 75)}>
+              <Reveal key={item.id} delay={getStaggerDelay(index, 160)}>
                 <figure className="flex h-full flex-col justify-between border border-border-subtle bg-surface/60 p-8">
                   <blockquote className="font-editorial text-2xl leading-snug text-ink">
                     &ldquo;{item.quote}&rdquo;
@@ -135,7 +135,7 @@ export function TestimonialsSection({
             </h3>
             <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
               {CLIENT_FEEDBACK_SCREENSHOTS.map((shot, index) => (
-                <ImageReveal key={shot.id} delay={getStaggerDelay(index % 2, 80)}>
+                <ImageReveal key={shot.id} delay={getStaggerDelay(index % 2, 180)}>
                   <figure className="flex h-full flex-col border border-border-subtle bg-surface/65 p-5">
                     <div className="relative aspect-[4/4] w-full overflow-hidden border border-border-subtle bg-ink">
                       <Image

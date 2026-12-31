@@ -39,7 +39,7 @@ export function SelectedWorkSection() {
           ) : null}
 
           {second ? (
-            <ImageReveal delay={80} className="lg:col-span-5 lg:pt-14">
+            <ImageReveal delay={180} className="lg:col-span-5 lg:pt-14">
               <PortfolioCard
                 project={second}
                 aspectClassName="aspect-[4/5]"
@@ -57,7 +57,7 @@ export function SelectedWorkSection() {
           ) : null}
 
           {fourth ? (
-            <ImageReveal delay={80} className="lg:col-span-7 lg:pt-10">
+            <ImageReveal delay={180} className="lg:col-span-7 lg:pt-10">
               <PortfolioCard
                 project={fourth}
                 aspectClassName="aspect-[5/5]"

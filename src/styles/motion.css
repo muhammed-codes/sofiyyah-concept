@@ -1,37 +1,37 @@
 /*
  * SOFIYYAH CONCEPT — Editorial Motion System
- * Zero-dependency GPU-composited tokens, keyframes, and utilities.
+ * Deliberate, step-by-step GPU-composited reveals and transitions.
  * No hardcoded colours anywhere — references semantic CSS tokens only.
  */
 
 :root {
   /* Signature Editorial Easing Curves */
-  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-micro: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 
   /* Duration Scale */
-  --duration-micro: 180ms;
-  --duration-ui: 280ms;
-  --duration-reveal: 580ms;
-  --duration-media: 720ms;
+  --duration-micro: 240ms;
+  --duration-ui: 380ms;
+  --duration-reveal: 900ms;
+  --duration-media: 1050ms;
 
   /* Distance & Stagger Scale */
-  --motion-distance-sm: 10px;
-  --motion-distance-md: 18px;
-  --motion-stagger: 70ms;
+  --motion-distance-sm: 20px;
+  --motion-distance-md: 36px;
+  --motion-stagger: 150ms;
 }
 
 @media (max-width: 767px) {
   :root {
-    --motion-distance-sm: 6px;
-    --motion-distance-md: 11px;
-    --duration-reveal: 480ms;
-    --duration-media: 580ms;
+    --motion-distance-sm: 14px;
+    --motion-distance-md: 24px;
+    --duration-reveal: 750ms;
+    --duration-media: 850ms;
   }
 }
 
-/* ── Hero Above-the-Fold Pure CSS Entrance (no JS observer delay) ── */
+/* ── Hero Above-the-Fold Pure CSS Step-by-Step Entrance ── */
 @keyframes hero-settle {
   from {
     opacity: 0;
@@ -48,19 +48,19 @@
 }
 
 .hero-enter-delay-1 {
-  animation-delay: 55ms;
+  animation-delay: 160ms;
 }
 
 .hero-enter-delay-2 {
-  animation-delay: 115ms;
+  animation-delay: 320ms;
 }
 
 .hero-enter-delay-3 {
-  animation-delay: 175ms;
+  animation-delay: 480ms;
 }
 
 .hero-enter-delay-4 {
-  animation-delay: 240ms;
+  animation-delay: 620ms;
 }
 
 /* ── Scroll-Triggered Editorial Reveal States ── */
@@ -90,7 +90,7 @@
 /* ── Portfolio / Portrait Frame Reveal ── */
 .motion-image-reveal {
   opacity: 0;
-  transform: translate3d(0, var(--motion-distance-sm), 0) scale(0.988);
+  transform: translate3d(0, var(--motion-distance-md), 0) scale(0.975);
   transition:
     opacity var(--duration-media) var(--ease-editorial),
     transform var(--duration-media) var(--ease-editorial);
@@ -171,7 +171,7 @@
 @keyframes dropdown-enter {
   from {
     opacity: 0;
-    transform: translate3d(0, -6px, 0);
+    transform: translate3d(0, -8px, 0);
   }
   to {
     opacity: 1;

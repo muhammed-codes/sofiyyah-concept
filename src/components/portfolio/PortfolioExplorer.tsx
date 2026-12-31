@@ -135,7 +135,7 @@ export function PortfolioExplorer({ projects }: PortfolioExplorerProps) {
             return (
               <ImageReveal
                 key={project.slug}
-                delay={index % 2 === 1 ? 75 : 0}
+                delay={index % 2 === 1 ? 180 : 0}
                 className={cn(colSpanClass, offsetClass)}
               >
                 <PortfolioCard

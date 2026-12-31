@@ -50,7 +50,7 @@ export function ProcessEthosSection() {
               {ENGAGEMENT_STEPS.map((item, index) => (
                 <li key={item.step}>
                   <Reveal
-                    delay={getStaggerDelay(index, 65)}
+                    delay={getStaggerDelay(index, 150)}
                     className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:gap-6"
                   >
                     <span className="eyebrow text-accent sm:col-span-2">

@@ -27,7 +27,7 @@ export function ServicesPreview() {
         <ol className="mt-14 divide-y divide-border-subtle border-y border-border-subtle">
           {SERVICES.map((service, index) => (
             <li key={service.id}>
-              <Reveal delay={getStaggerDelay(index, 55)}>
+              <Reveal delay={getStaggerDelay(index, 140)}>
                 <Link
                   href={`/services#${service.id}`}
                   className="group grid grid-cols-1 items-baseline gap-4 py-7 transition-colors duration-200 hover:bg-canvas/70 sm:px-4 lg:grid-cols-12 lg:gap-8"
